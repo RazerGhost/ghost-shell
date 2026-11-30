@@ -11,6 +11,7 @@ Personal rules for all repos. A repo's own CLAUDE.md and engineering principles 
 - Boilerplate, formatting, simple tests, summaries: the smallest capable model (Haiku subagents). For private client code, suggest the local model (Ollama, ghost-shell's `llm` module).
 - Normal features and debugging: Sonnet. Architecture, hard bugs, cross-cutting refactors, reviews: Opus.
 - Start one tier lower and escalate only after it fails. If this session's model is wrong for the task, say so.
+- Every model id gets `autoCompactWindow: 350000` in `~/.claude/settings.json` `modelSettings`. The setting is per model, so add each new model id when it appears; otherwise its sessions grow towards 1M of context.
 
 ## Context
 - One task per session. Suggest `/clear` or a new session when the topic changes, and compacting when a session runs long or drifts.
